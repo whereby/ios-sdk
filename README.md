@@ -1,6 +1,3 @@
-> [!WARNING]
-> CocoaPods: New versions of the Whereby iOS SDK will no longer be published to CocoaPods after **October 2026**. Existing CocoaPods versions will remain available and installations will remain functional. Please migrate to Swift Package Manager.
-
 # iOS SDK for Whereby Embedded
 
 This repository contains the distribution files of the Whereby SDK framework and its dependencies.
@@ -13,7 +10,6 @@ Other platforms:
 
 ## Prerequisites
 - The latest stable version of [Xcode](https://apps.apple.com/us/app/xcode/id497799835)
-- The latest stable version of [CocoaPods](https://cocoapods.org/) (not needed when using Swift Package Manager)
 - Sign up to [Whereby Embedded](https://whereby.com/information/embedded/) account
 - [Create a room](https://docs.whereby.com/creating-and-deleting-rooms) in your Whereby Embedded account
 
@@ -34,30 +30,9 @@ Whereby SDK supports iOS 14.0 as minimum deployment target.
 
 For more details see [Adding Package Dependencies to Your App](https://developer.apple.com/documentation/xcode/adding-package-dependencies-to-your-app).
 
-### Using CocoaPods
-
-1. Add the following line to your project's Podfile:
-    ```
-    pod 'WherebySDK'
-    ```
-
-    Your Podfile should look like this:
-    ```
-    platform :ios, '14.0'
-
-    target 'TargetName' do
-    use_frameworks!
-    pod 'WherebySDK'
-    end
-    ```
-
-2. In the Terminal, navigate to the directory containing your Podfile and run:
-    ```
-    pod install
-    ```
 ### Manual installation
 
-We recommend using either Swift Package Manager or CocoaPods to install Whereby SDK. Alternatively, it's also possible to add the SDK to your project manually:
+We recommend using Swift Package Manager to install Whereby SDK. Alternatively, it's also possible to add the SDK to your project manually:
 1. Clone this repository:
     ```
     git clone https://github.com/whereby/ios-sdk.git
@@ -88,8 +63,6 @@ After adding the Whereby SDK follow the next steps to set up your project:
    For more details see [Configuring background execution modes](https://developer.apple.com/documentation/xcode/configuring-background-execution-modes).
 
 4. Disable bitcode. Whereby SDK does not support bitcode and in general it is being deprecated in Xcode 14 (currently in beta, see Apple Clang Compiler, Deprecations section in [Xcode 14 release notes](https://developer.apple.com/documentation/xcode-release-notes/xcode-14-release-notes)). If your app's target enables bitcode then it needs to be disabled. In Xcode select your project file and then your app's target. In the target settings select the Build Settings tab. Search for **Enable Bitcode** setting (`ENABLE_BITCODE`) and set its value to **No**.
-
-5. If you are using CocoaPods as your dependency manager, make sure that `ENABLE_USER_SCRIPT_SANDBOXING` is set to `NO` in the project/target build settings.
 
 ## Usage
 
